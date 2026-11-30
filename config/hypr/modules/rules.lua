@@ -68,7 +68,7 @@ hl.window_rule({
 
 -- custom
 hl.window_rule({ match = { xwayland = true }, border_color = "rgba(ff0000ff)" })
-hl.window_rule({ match = { fullscreen = true }, border_color = "rgba(00ff00ff)" })
+hl.window_rule({ match = { fullscreen = true }, border_color = "rgba(ff79c6ff)" })
 
 hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
 hl.workspace_rule({ workspace = "2", monitor = "eDP-1", default = true })
@@ -88,7 +88,7 @@ hl.window_rule({
     float = true,
     center = true,
     animation = "fade",
-    size = { "(monitor_w*0.6)", "(monitor_h*0.6)" }
+    size = { "1080", "720" }
 })
 
 -- nm-applet
@@ -138,11 +138,12 @@ hl.window_rule({
 
 -- gopeed
 hl.window_rule({
-    match = { class = "^(gopeed)$" },
-    float = true,
+    match = { class = "^(com.gopeed.gopeed)$" },
+    float = fasle,
     center = true,
     animation = "fade",
-    size = { "(monitor_w*0.6)", "(monitor_h*0.6)" }
+    -- size = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
+    workspace = "special:magic silent"
 })
 
 -- xdg-desktop-portal-gtk
@@ -173,20 +174,23 @@ hl.window_rule({
 })
 
 -- flameshot
--- hl.window_rule({
---     name = "proper-flameshot-handling",
---     match = { class = "flameshot" },
---     center = true,
---     animation = "fade",
---     rounding = 0,
---     border_size = 0,
---     fullscreen_state = "0 0",
---     float = true,
---     pin = true,
---     -- monitor = "eDP-1",
---     -- move = { 0, 0 },
---     size = { "monitor_w*0.6", "monitor_h*0.6" },
--- })
+hl.window_rule({
+    name = "proper-flameshot-handling",
+    match = { class = "flameshot" },
+    center = true,
+    animation = "fade",
+    -- rounding = 0,
+    border_size = 0,
+    -- fullscreen_state = "0 0",
+    float = false,
+    pin = true,
+    no_blur = true,
+    no_shadow = true,
+    -- opaque = true,
+    -- monitor = "eDP-1",
+    -- move = { 0, 0 },
+    -- size = { "monitor_w*0.6", "monitor_h*0.6" },
+})
 
 -- dropterm
 -- hl.window_rule({
@@ -199,10 +203,38 @@ hl.window_rule({
 -- wechat
 hl.window_rule({
     match = { class = "^(wechat)$" },
-    float = true,
-    center = true,
+    -- float = false,
+    -- center = true,
     animation = "fade",
-    size = { 1080, 720 }
+    -- size = { 1080, 720 },
+    workspace = "special:magic silent"
+})
+
+hl.window_rule({
+    match = { class = "^(QQ)$" },
+    -- float = false,
+    -- center = true,
+    animation = "fade",
+    -- size = { 1080, 720 },
+    workspace = "special:magic silent"
+})
+
+hl.window_rule({
+    match = { class = "^(md.obsidian.Obsidian)$" },
+    -- float = false,
+    -- center = true,
+    animation = "fade",
+    -- size = { 1080, 720 },
+    workspace = "special:magic silent"
+})
+
+hl.window_rule({
+    match = { class = "^(spotify)$" },
+    -- float = false,
+    -- center = true,
+    animation = "fade",
+    -- size = { 1080, 720 },
+    workspace = "special:magic silent"
 })
 
 hl.window_rule({
@@ -210,34 +242,49 @@ hl.window_rule({
     float = true,
     center = true,
     animation = "fade",
-    size = { "(monitor_w*0.6)", "(monitor_h*0.6)" }
+    size = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
+    workspace = "special:magic silent"
 })
 
 -- mihomo-party
 hl.window_rule({
     match = { class = "^(mihomo-party)$" },
-    float = true,
-    center = true,
+    -- float = fasle,
+    -- center = true,
     animation = "fade",
-    size = { "(monitor_w*0.6)", "(monitor_h*0.8)" }
+    -- size = { "(monitor_w*0.6)", "(monitor_h*0.8)" },
+    workspace = "special:magic silent"
 })
 
 -- flclash
 hl.window_rule({
     match = { title = "^(FlClash)$" },
-    float = true,
-    center = true,
+    -- float = false,
+    -- center = true,
     animation = "fade",
-    size = { "1080", "720" }
+    -- size = { "1080", "720" },
+    workspace = "special:magic silent"
 })
 
 -- sing-box
 hl.window_rule({
     match = { title = "^(sing-box)$" },
+    -- float = false,
+    -- center = true,
+    animation = "fade",
+    -- size = { "1080", "720" },
+    workspace = "special:magic silent"
+})
+
+hl.window_rule({
+    match = { 
+        class = "^(chrome-nngceckbapebfimnlniiiahkandclblb-Default)$",
+        initial_title = "^_crx_nngceckbapebfimnlniiiahkandclblb$",
+    },
     float = true,
     center = true,
     animation = "fade",
-    size = { "1080", "720" }
+    size = { "480", "720" }
 })
 
 -- Noctalia Settings
@@ -248,11 +295,10 @@ hl.window_rule({
 })
 
 hl.layer_rule({
-    name = "noctalia",
+    name = "noctalia-blur",
     match = {
         namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
     },
-    no_anim = true,
     ignore_alpha = 0.5,
     blur = true,
     blur_popups = true,
@@ -276,3 +322,5 @@ hl.window_rule({
     -- border_size = 0,
     no_focus = true,
 })
+
+hl.workspace_rule({ workspace = "special:magic", layout = "monocle" })

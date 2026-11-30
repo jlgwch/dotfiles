@@ -33,8 +33,29 @@ hl.bind("SUPER + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
-hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+-- hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+-- hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SUPER + mouse_up", function()
+    local ws = hl.get_active_special_workspace()
+        or hl.get_active_workspace()
+
+    if ws and ws.tiled_layout == "monocle" then
+        hl.dispatch(hl.dsp.layout("cycleprev"))
+    else
+        hl.dispatch(hl.dsp.focus({ workspace = "e-1" }))
+    end
+end)
+
+hl.bind("SUPER + mouse_down", function()
+    local ws = hl.get_active_special_workspace()
+        or hl.get_active_workspace()
+
+    if ws and ws.tiled_layout == "monocle" then
+        hl.dispatch(hl.dsp.layout("cyclenext"))
+    else
+        hl.dispatch(hl.dsp.focus({ workspace = "e+1" }))
+    end
+end)
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
@@ -55,15 +76,16 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 -- custom
-hl.bind("SUPER + F", hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }))
-hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen_state({ internal = 1, client = 0, action = "toggle" }))
+hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }))
+hl.bind("SUPER + F", hl.dsp.window.fullscreen_state({ internal = 1, client = 0, action = "toggle" }))
 hl.bind("SUPER + R", hl.dsp.exec_cmd( programs.applauncher ))
 hl.bind("SUPER + L", hl.dsp.exec_cmd( programs.lockscreen ))
 -- hl.bind(mainMod .. "+ P", hl.dsp.exec_cmd( programs.controller ))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd( programs.rofi ))
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd( "killall -9 noctalia; noctalia" ))
 -- hl.bind("CTRL + ALT + A", hl.dsp.exec_cmd( "grim -g \"$(slurp -d)\" - | wl-copy" ))
-hl.bind("CTRL + ALT + A", hl.dsp.exec_cmd("QT_QPA_PLATFORM=wayland;flameshot gui"))
+-- hl.bind("CTRL + ALT + A", hl.dsp.exec_cmd("QT_QPA_PLATFORM=wayland;flameshot gui"))
+hl.bind("CTRL + ALT + A", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
 -- noctalia
 hl.bind("SUPER + COMMA", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
@@ -72,13 +94,9 @@ hl.bind("SUPER + COMMA", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 local dropterm = require("modules.dropterm")
 hl.bind("ALT + GRAVE", dropterm.toggle_dropterm)
 
--- noctalia window-switcher
-local switcher = require("modules.switcher")
-hl.bind('ALT + TAB', switcher.open_window_switcher)
-
-hl.define_submap('window_switcher', function()
-    hl.bind('RETURN', hl.dsp.submap 'reset')
-end)
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd("noctalia msg window-switcher current"))
+hl.bind("ALT + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
+hl.bind("ALT + SHIFT + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher hold reverse"))
 
 -- clipboard
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd( programs.clipboard ))
@@ -92,11 +110,10 @@ hl.bind("SUPER + Escape", function()
     end, { timeout = 180, type = "oneshot" })
 end, { locked = true } )
 
--- goldendict
-hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/goldendict-clipboard.sh"))
-
 -- xpad
 hl.bind("SUPER + N", hl.dsp.exec_cmd("xpad -t"))
+
+hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
 
 hl.bind("SUPER + X", function ()
     if hl.get_workspace("special:minimized") then

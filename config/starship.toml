@@ -4,6 +4,7 @@
 add_newline = false
 
 format = """
+${conda}\
 ${username}\
 [@](green)\
 ${hostname}\
@@ -54,6 +55,9 @@ modified = '!${count} '
 staged = '+${count} '
 renamed = '»${count} '
 deleted = '✘${count} '
+
+[conda]
+format = '[\($symbol$environment\)](dimmed green) '
 
 [c]
 symbol = " "

@@ -34,7 +34,7 @@ hl.on("window.open", function(window)
 end)
 
 function M.toggle_dropterm()
-    local workspace = hl.get_active_workspace()
+    local workspace = hl.get_active_special_workspace() or hl.get_active_workspace() 
     if workspace == nil then
         return
     end
