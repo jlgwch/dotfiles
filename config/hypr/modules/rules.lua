@@ -138,12 +138,26 @@ hl.window_rule({
 
 -- gopeed
 hl.window_rule({
-    match = { class = "^(com.gopeed.gopeed)$" },
+    match = { 
+        class = "^(com.gopeed.gopeed)$",
+        title = "^(Gopeed)$"
+    },
     float = fasle,
     center = true,
     animation = "fade",
     -- size = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
     workspace = "special:magic silent"
+})
+
+hl.window_rule({
+    match = { 
+        class = "^(com.gopeed.gopeed)$",
+        title = "^(Gopeed - 创建任务)$"
+    },
+    float = true,
+    center = true,
+    animation = "fade",
+    size = { "(1080)", "(720)" },
 })
 
 -- xdg-desktop-portal-gtk
